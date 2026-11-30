@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+- Selected text is easier to see on the dark and slate themes.
+- Links are underlined while you type in the comment box and post editor.
+
 ## 1.0.1
 - Headings inside posts and comments are semibold with a more generous line height.
 

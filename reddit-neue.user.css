@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Reddit Neue
 @namespace      https://github.com/wordsandpics/reddit-neue
-@version        1.0.1
+@version        1.0.2
 @description    A minimal, typography-first restyle of new Reddit. Airy and discreet. Light, dark, slate, paper or follows your system.
 @author         wordsandpics
 @homepageURL    https://github.com/wordsandpics/reddit-neue
@@ -227,7 +227,9 @@ body * { font-family: inherit; }
    theme). :where() keeps the specificity at zero, so Reddit's own link colours (and the variables above) still win. */
 :where(a:any-link) { color: var(--ink); }
 :where(a:any-link):hover { color: var(--link); }
-::selection { background: color-mix(in srgb, var(--hue) 28%, transparent); }
+/* Selected text. On dark and slate a faint wash of the accent barely shows, so there it is the lighter accent (--link) and stronger.
+   On light and paper --link is the accent itself and the strength stays 28%. */
+::selection { background: color-mix(in srgb, var(--link) calc(28% + var(--dark) * 17%), transparent); }
 /* Keyboard focus ring, only on ordinary focusable elements. Not on Reddit's custom elements (the reply box, search box ...):
    they host the real field inside, and a ring drawn around the host sits outside the field's own border with the wrong corners.
    Those keep Reddit's own focus look, recoloured through --color-interactive-focused above. No forced corner radius either. */
@@ -256,7 +258,9 @@ shreddit-profile-comment .md {
   shreddit-post[view-type] [slot="text-body"],       /* feed: text preview */
   shreddit-post[view-type] .feed-card-text-preview,  /* feed: preview, and the original embedded in a repost */
   shreddit-profile-comment .md,                      /* profile: your comments list */
-  .wiki-content                                      /* wiki pages */
+  .wiki-content,                                     /* wiki pages */
+  [slot="rte"][contenteditable="true"],              /* comment box, while you type */
+  [slot="editor"][data-lexical-editor]               /* post editor and other rich text boxes */
 ) a:not([slot="text-body"]):is(:link, :visited) {
   color: var(--ink);
   text-decoration: underline;
@@ -270,7 +274,9 @@ shreddit-profile-comment .md {
   shreddit-post[view-type] [slot="text-body"],
   shreddit-post[view-type] .feed-card-text-preview,
   shreddit-profile-comment .md,
-  .wiki-content
+  .wiki-content,
+  [slot="rte"][contenteditable="true"],
+  [slot="editor"][data-lexical-editor]
 ) a:not([slot="text-body"]):is(:link, :visited):hover { color: var(--link); text-decoration-color: var(--link); }
 
 /* ------------------------------------------------------------------ *

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+- Your own comments get a quiet grey highlight, a little darker when you've just posted. Before, they were coloured like the original poster's.
+- Highlighted comments no longer have a jagged left edge.
+
 ## 1.0.2
 - Selected text is easier to see on the dark and slate themes.
 - Links are underlined while you type in the comment box and post editor.

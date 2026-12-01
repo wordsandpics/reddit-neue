@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Reddit Neue
 @namespace      https://github.com/wordsandpics/reddit-neue
-@version        1.0.2
+@version        1.0.3
 @description    A minimal, typography-first restyle of new Reddit. Airy and discreet. Light, dark, slate, paper or follows your system.
 @author         wordsandpics
 @homepageURL    https://github.com/wordsandpics/reddit-neue
@@ -401,39 +401,45 @@ shreddit-comment:not([depth="0"]) { margin-top: 1.5rem; }
 shreddit-comment [slot="commentMeta"] a faceplate-timeago { font-size: 0.8125rem; color: var(--muted); }
 shreddit-comment div[slot="comment"] { color: var(--ink); }
 
-/* OP and moderator comments (variation of "name colour + faint tint"):
-   - the name takes Reddit's own tag colours (blue for the thread author, green for moderators; moderator wins if both);
-   - a very faint wash of the same colour sits behind the whole comment block (not behind replies). No extra line: the thread
-     line is already there.
+/* Comment highlights: one soft rectangle behind a comment's name line, text and action row.
+   - original poster: blue name, faint blue; moderator: green name, faint green (Reddit's own tag colours);
+   - your own comment: normal name, faint grey. `is-user-op` is Reddit's name for "this comment is yours". Yours wins over
+     original poster, moderator wins over both;
+   - just posted or linked to: Reddit's highlight grey, a darker grey if the comment is yours.
    - Reddit draws its own small OP / MOD badge inside shadow DOM, in its light-theme colour on dark themes. The badge colours
      are set on the badge itself so they follow our theme too. */
 /* "> details > summary" keeps this on the comment's own name line: replies sit inside their parent comment, so without it
    every reply under an OP or mod comment would take the colour too. */
-shreddit-comment[is-op] > details > summary [slot="commentMeta"] .author-hovercard-trigger a,
-shreddit-comment[is-user-op] > details > summary [slot="commentMeta"] .author-hovercard-trigger a { color: var(--op); }
+shreddit-comment[is-op]:not([is-user-op]) > details > summary [slot="commentMeta"] .author-hovercard-trigger a { color: var(--op); }
 shreddit-comment[is-mod-distinguished] > details > summary [slot="commentMeta"] .author-hovercard-trigger a { color: var(--mod); }
-/* The tint is one rectangle around the comment's own name line, text and action row (the avatar sits to its left, like a bubble),
-   using the same three rows Reddit itself colours when you arrive from a notification. Reddit's own highlight wins: a comment
-   that is currently linked to (`is-highlighted`) gets no tint of ours, so the two never stack. Collapsed comments get none.
-   Replies are separate elements and stay clear. Each row is pulled 0.5rem to the left and padded by the same amount, so the
-   text stays exactly where it is in every other comment. (Reddit's thin left-gutter highlight layers are not used: they do not
-   line up with the text column outside Reddit's own highlight state.) */
-shreddit-comment:is([is-op], [is-user-op]):not([is-highlighted]) { --tint: color-mix(in srgb, var(--op) 6%, transparent); }
-shreddit-comment[is-mod-distinguished]:not([is-highlighted]) { --tint: color-mix(in srgb, var(--mod) 6%, transparent); }
-:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished]):not([is-highlighted])) > details[open] > summary > [slot="commentMeta"],
-:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished]):not([is-highlighted])) > details[open] > div > div:has(> div[slot="comment"]),
-:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished]):not([is-highlighted])) > details[open] > div > div:has(> [slot="actionRow"]) {
+/* order matters: later lines win. "Just posted or linked to" is `is-highlighted`, or Reddit's gutter strip being switched on. */
+shreddit-comment[is-op] { --tint: color-mix(in srgb, var(--op) 6%, transparent); }
+shreddit-comment[is-user-op] { --tint: color-mix(in srgb, var(--ink) 6%, transparent); }
+shreddit-comment[is-mod-distinguished] { --tint: color-mix(in srgb, var(--mod) 6%, transparent); }
+shreddit-comment:is([is-highlighted], :has(> details > summary .summary-hl:not(.hidden))) { --tint: var(--hl); }
+shreddit-comment[is-user-op]:is([is-highlighted], :has(> details > summary .summary-hl:not(.hidden))) { --tint: color-mix(in srgb, var(--ink) 15%, transparent); }
+/* The avatar sits to the left of the rectangle, like a bubble. Replies are separate elements and stay clear. Collapsed comments
+   get none. Each row is pulled 0.5rem to the left and padded by the same amount, so the text stays exactly where it is in every
+   other comment. */
+:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished], [is-highlighted], :has(> details > summary .summary-hl:not(.hidden)))) > details[open] > summary > [slot="commentMeta"],
+:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished], [is-highlighted], :has(> details > summary .summary-hl:not(.hidden)))) > details[open] > div > div:has(> div[slot="comment"]),
+:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished], [is-highlighted], :has(> details > summary .summary-hl:not(.hidden)))) > details[open] > div > div:has(> [slot="actionRow"]) {
   background-color: var(--tint);
   margin-inline-start: -0.5rem;
   padding-inline-end: 0.5rem;
 }
-:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished]):not([is-highlighted])) > details[open] > summary > [slot="commentMeta"] {
+:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished], [is-highlighted], :has(> details > summary .summary-hl:not(.hidden)))) > details[open] > summary > [slot="commentMeta"] {
   padding-inline-start: 0.75rem; padding-top: 0.25rem; border-start-start-radius: 0.5rem; border-start-end-radius: 0.5rem;
 }
-:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished]):not([is-highlighted])) > details[open] > div > div:has(> div[slot="comment"]) { padding-inline-start: 0.5rem; }
-:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished]):not([is-highlighted])) > details[open] > div > div:has(> [slot="actionRow"]) {
+:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished], [is-highlighted], :has(> details > summary .summary-hl:not(.hidden)))) > details[open] > div > div:has(> div[slot="comment"]) { padding-inline-start: 0.5rem; }
+:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished], [is-highlighted], :has(> details > summary .summary-hl:not(.hidden)))) > details[open] > div > div:has(> [slot="actionRow"]) {
   padding-inline-start: 0.5rem; border-end-start-radius: 0.5rem; border-end-end-radius: 0.5rem;
 }
+/* Reddit's own highlight also paints the whole name area (avatar included) and three strips in the left gutter, which leaves a
+   jagged left edge. Only the rectangle above shows; the avatar stays on top of it. */
+shreddit-comment :is(.summary-hl, .comment-body-hl, .comment-action-row-hl) { display: none !important; }
+shreddit-comment > details[open] > summary.bg-neutral-background-highlighted-strong { background-color: transparent; }
+:is(shreddit-comment:is([is-op], [is-user-op], [is-mod-distinguished], [is-highlighted], :has(> details > summary .summary-hl:not(.hidden)))) > details[open] > summary > div:has(> [slot="commentAvatar"]) { z-index: 1; }
 shreddit-comment-badges,
 shreddit-distinguished-post-tags {
   --color-tags-author-content: var(--op) !important;

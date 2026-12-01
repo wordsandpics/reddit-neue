@@ -4,7 +4,7 @@ A minimal, typography-first restyle of [Reddit](https://www.reddit.com), made fo
 
 - **Desktop style.** Installs with the free [Stylus](https://add0n.com/stylus.html) browser extension.
 - **Quiet.** One typeface, hairline dividers, no logo, lots of room around text. Ads and clutter (promoted posts, award buttons, the Games menu) are hidden.
-- **Easy to follow.** Clear lines between replies, and comments from the original poster and from moderators get a soft highlight.
+- **Easy to follow.** Clear lines between replies, and a soft highlight on comments from the original poster, moderators and you.
 - **Customisable.** Light, dark, slate (blue-grey), paper (warm beige) or follow your system. Fonts, text size, line spacing and accent colour.
 
 Works on new Reddit (`www.reddit.com`) in desktop browsers.

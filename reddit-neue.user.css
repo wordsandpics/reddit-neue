@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Reddit Neue
 @namespace      https://github.com/wordsandpics/reddit-neue
-@version        1.0.3
+@version        1.0.4
 @description    A minimal, typography-first restyle of new Reddit. Airy and discreet. Light, dark, slate, paper or follows your system.
 @author         wordsandpics
 @homepageURL    https://github.com/wordsandpics/reddit-neue
@@ -243,6 +243,13 @@ shreddit-post-text-body .md,
 shreddit-comment div[slot="comment"] .md,
 shreddit-comment div[slot="comment"].md,
 shreddit-profile-comment .md {
+  font-family: var(--f-read);
+  font-size: var(--read-size);
+  line-height: var(--read-lh);
+}
+/* What you type gets the same font, size and line height as what you read (Reddit sets it smaller: 14px / 20px). The box itself
+   is Reddit's text field, which sits in the page; only the text inside it is set here. */
+[slot="rte"][contenteditable="true"] {
   font-family: var(--f-read);
   font-size: var(--read-size);
   line-height: var(--read-lh);

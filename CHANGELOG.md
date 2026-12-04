@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.4
+- Text you type in the reply box and the new post editor is the same size as the text you read.
+
 ## 1.0.3
 - Your own comments get a quiet grey highlight, a little darker when you've just posted. Before, they were coloured like the original poster's.
 - Highlighted comments no longer have a jagged left edge.
